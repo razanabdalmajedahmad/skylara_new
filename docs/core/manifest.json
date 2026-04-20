@@ -1,0 +1,82 @@
+[
+  {
+    "file": "skylara-platform-terms.md",
+    "scope": "SKYLARA_OWNER",
+    "policyType": "PLATFORM_TERMS",
+    "title": "SkyLara Platform Terms",
+    "requiresAcceptance": true,
+    "enforcementMode": "ACKNOWLEDGEMENT",
+    "defaultDisplayTargets": ["SIGNUP_WEB", "SIGNUP_MOBILE", "FIRST_LOGIN_AFTER_UPDATE", "POLICY_CENTER"],
+    "draft": true
+  },
+  {
+    "file": "skylara-privacy-policy.md",
+    "scope": "SKYLARA_OWNER",
+    "policyType": "PRIVACY_POLICY",
+    "title": "SkyLara Privacy Policy",
+    "requiresAcceptance": true,
+    "enforcementMode": "ACKNOWLEDGEMENT",
+    "defaultDisplayTargets": ["SIGNUP_WEB", "SIGNUP_MOBILE", "FIRST_LOGIN_AFTER_UPDATE", "POLICY_CENTER"],
+    "draft": true
+  },
+  {
+    "file": "dropzone-terms-template.md",
+    "scope": "DROPZONE",
+    "policyType": "TERMS",
+    "title": "Dropzone Terms",
+    "requiresAcceptance": true,
+    "enforcementMode": "ACKNOWLEDGEMENT",
+    "defaultDisplayTargets": ["FIRST_LOGIN_AFTER_UPDATE", "POLICY_CENTER"],
+    "draft": true
+  },
+  {
+    "file": "dropzone-safety-template.md",
+    "scope": "DROPZONE",
+    "policyType": "SAFETY",
+    "title": "Dropzone Safety Policy",
+    "requiresAcceptance": false,
+    "enforcementMode": "INFO_ONLY",
+    "defaultDisplayTargets": ["POLICY_CENTER"],
+    "draft": true
+  },
+  {
+    "file": "dropzone-downsizing-template.md",
+    "scope": "DROPZONE",
+    "policyType": "DOWNSIZING",
+    "title": "Dropzone Downsizing Policy",
+    "requiresAcceptance": true,
+    "enforcementMode": "ACKNOWLEDGEMENT",
+    "defaultDisplayTargets": ["BEFORE_GEAR_SUBMIT", "POLICY_CENTER", "MY_GEAR"],
+    "draft": true
+  },
+  {
+    "file": "dropzone-equipment-template.md",
+    "scope": "DROPZONE",
+    "policyType": "EQUIPMENT",
+    "title": "Dropzone Equipment Policy",
+    "requiresAcceptance": true,
+    "enforcementMode": "ACKNOWLEDGEMENT",
+    "defaultDisplayTargets": ["BEFORE_GEAR_SUBMIT", "POLICY_CENTER", "MY_GEAR"],
+    "draft": true
+  },
+  {
+    "file": "dropzone-medical-template.md",
+    "scope": "DROPZONE",
+    "policyType": "MEDICAL",
+    "title": "Dropzone Medical Policy",
+    "requiresAcceptance": false,
+    "enforcementMode": "INFO_ONLY",
+    "defaultDisplayTargets": ["POLICY_CENTER"],
+    "draft": true
+  },
+  {
+    "file": "dropzone-manifest-template.md",
+    "scope": "DROPZONE",
+    "policyType": "MANIFEST",
+    "title": "Dropzone Manifest Policy",
+    "requiresAcceptance": true,
+    "enforcementMode": "ACKNOWLEDGEMENT",
+    "defaultDisplayTargets": ["BEFORE_MANIFEST_REQUEST", "POLICY_CENTER", "READINESS_PAGE"],
+    "draft": true
+  }
+]

@@ -1,0 +1,74 @@
+default:
+  image: node:20
+  cache:
+    key:
+      files:
+        - package-lock.json
+    paths:
+      - node_modules/
+      - apps/*/node_modules/
+      - packages/*/node_modules/
+    policy: pull-push
+
+stages:
+  - install-and-typecheck
+  - test
+
+variables:
+  MYSQL_ROOT_PASSWORD: root
+  MYSQL_DATABASE: skylara_test
+  MYSQL_USER: skylara
+  MYSQL_PASSWORD: skylara_password
+  DATABASE_URL: "mysql://skylara:skylara_password@mysql:3306/skylara_test"
+  REDIS_URL: "redis://redis:6379"
+  JWT_SECRET: "test-secret-minimum-thirty-two-characters-long!!"
+  NODE_ENV: test
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == "main" && $CI_PIPELINE_SOURCE == "push"
+
+install-and-typecheck:
+  stage: install-and-typecheck
+  script:
+    - npm ci
+    - npm run db:generate
+    - npm run type-check
+  artifacts:
+    paths:
+      - node_modules/
+      - apps/*/node_modules/
+      - packages/*/node_modules/
+    expire_in: 1 hour
+
+test:
+  stage: test
+  needs:
+    - install-and-typecheck
+  services:
+    - name: mysql:8.0
+      alias: mysql
+    - name: redis:7-alpine
+      alias: redis
+  before_script:
+    # Dependency-free TCP readiness (node:20 has no mysqladmin). Bounded so the job fails fast if MySQL never comes up.
+    - |
+      set -euo pipefail
+      attempt=0
+      max_attempts=60
+      until (echo >/dev/tcp/mysql/3306) 2>/dev/null; do
+        attempt=$((attempt + 1))
+        if [ "$attempt" -ge "$max_attempts" ]; then
+          echo "ERROR: MySQL not reachable on mysql:3306 after ${max_attempts} attempts (~$((max_attempts * 2))s)"
+          exit 1
+        fi
+        echo "waiting for mysql... (${attempt}/${max_attempts})"
+        sleep 2
+      done
+      echo "MySQL is accepting connections on mysql:3306"
+  script:
+    - npm ci
+    - npm run db:generate
+    - npm run db:push
+    - npm test
